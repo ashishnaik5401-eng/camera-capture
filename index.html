@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Camera Capture (With Permission)</title>
+  <style>
+    body { text-align: center; font-family: Arial; }
+    video, canvas { width: 300px; border-radius: 10px; }
+    button { padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<h2>Allow Camera & Capture Photo</h2>
+<p>Click the button to capture a photo</p>
+
+<video id="video" autoplay></video>
+<br><br>
+<button onclick="capture()">Capture Photo</button>
+<br><br>
+<canvas id="canvas" style="display:none;"></canvas>
+<a id="download" download="photo.png">Download Photo</a>
+
+<script>
+  navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+      document.getElementById("video").srcObject = stream;
+    })
+    .catch(() => alert("Camera permission denied"));
+
+  function capture() {
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0);
+
+    const link = document.getElementById("download");
+    link.href = canvas.toDataURL("image/png");
+    link.style.display = "block";
+  }
+</script>
+
+</body>
+</html>
